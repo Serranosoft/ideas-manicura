@@ -10,6 +10,7 @@ import { useLanguage } from "../src/utils/LanguageContext";
 import { colors } from "../src/utils/styles";
 import { getGuideCopy, getGuideDesign, getGuideLabel } from "../src/utils/guides-data";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { trackTutorialEvent } from "../src/services/analytics";
 
 function Chevron({ direction = "right", color = colors.textDark }) {
     const path = direction === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6";
@@ -42,6 +43,8 @@ export default function GuideSteps() {
     const title = getGuideLabel(design?.title, language._locale) || copy.guidesTitle;
     const [currentPage, setCurrentPage] = useState(0);
     const listRef = useRef(null);
+    const lastOpenedGuideRef = useRef(null);
+    const lastTrackedPageRef = useRef(null);
     const { width } = useWindowDimensions();
     const progress = steps.length ? (currentPage / steps.length) * 100 : 0;
     const { guideUnlocksLoaded, isGuideUnlocked } = useContext(AdsContext);
@@ -52,6 +55,24 @@ export default function GuideSteps() {
             router.replace({ pathname: "/guide-designs", params: { category } });
         }
     }, [category, guideId, guideUnlocksLoaded, isGuideUnlocked]);
+
+    useEffect(() => {
+        if (!guideUnlocksLoaded || !design || !isGuideUnlocked(guideId)) return;
+
+        if (lastOpenedGuideRef.current !== guideId) {
+            lastOpenedGuideRef.current = guideId;
+            trackTutorialEvent("tutorial_opened", guideId, { step_count: steps.length });
+        }
+
+        const pageKey = `${guideId}/${currentPage}`;
+        if (lastTrackedPageRef.current !== pageKey) {
+            lastTrackedPageRef.current = pageKey;
+            trackTutorialEvent("tutorial_page_view", guideId, {
+                page_type: currentPage === 0 ? "materials" : "step",
+                step_number: String(currentPage),
+            });
+        }
+    }, [currentPage, design, guideId, guideUnlocksLoaded, isGuideUnlocked, steps.length]);
 
     function goToPage(index) {
         if (index < 0 || index >= pages.length) return;
@@ -150,6 +171,7 @@ export default function GuideSteps() {
                         if (currentPage < pages.length - 1) {
                             goToPage(currentPage + 1);
                         } else {
+                            trackTutorialEvent("tutorial_completed", guideId, { step_count: steps.length });
                             router.back();
                         }
                     }}

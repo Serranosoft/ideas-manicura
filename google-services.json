@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "991955671371",
+    "project_id": "ideas-manicura-paula-2026",
+    "storage_bucket": "ideas-manicura-paula-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:991955671371:android:4692e14ae98a0c1f4eb0ce",
+        "android_client_info": {
+          "package_name": "com.paulaymanu113.nailsdesigns"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9exgD7sjkwezMjrNUo8fXTpcHoYVLIRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

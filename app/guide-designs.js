@@ -9,6 +9,7 @@ import { useLanguage } from "../src/utils/LanguageContext";
 import { colors, ui } from "../src/utils/styles";
 import { getGuideCategory, getGuideCopy, getGuideLabel, guideMatchesFilter } from "../src/utils/guides-data";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { trackTutorialEvent } from "../src/services/analytics";
 
 function LockIcon({ unlocked = false }) {
     return (
@@ -183,11 +184,14 @@ export default function GuideDesigns() {
     function handleGuidePress(item) {
         const guideId = `${categoryId}/${item.id}`;
         if (isGuideUnlocked(guideId)) {
+            trackTutorialEvent("tutorial_selected", guideId, { access_state: "unlocked" });
             openGuide(item.id);
             return;
         }
 
         if (unlockingDesign) return;
+        trackTutorialEvent("tutorial_selected", guideId, { access_state: "locked" });
+        trackTutorialEvent("tutorial_reward_prompt", guideId);
         setUnlockModalGuide(item);
     }
 
@@ -267,7 +271,12 @@ export default function GuideDesigns() {
                 guide={unlockModalGuide}
                 language={language}
                 title={copy.unlockTitle}
-                onCancel={() => setUnlockModalGuide(null)}
+                onCancel={() => {
+                    if (unlockModalGuide) {
+                        trackTutorialEvent("tutorial_reward_cancelled", `${categoryId}/${unlockModalGuide.id}`);
+                    }
+                    setUnlockModalGuide(null);
+                }}
                 onConfirm={confirmUnlock}
             />
 

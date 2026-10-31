@@ -14,6 +14,9 @@
     },
     "preview": {
       "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
       "env": {
         "NAILS_EXCLUDE_EXPO_DEV_CLIENT": "true",
         "EXPO_PUBLIC_AFFILIATE_CATALOG_URL": "https://raw.githubusercontent.com/Serranosoft/ideas-manicura/master/affiliate-config/public/affiliate/v2/catalog.json"

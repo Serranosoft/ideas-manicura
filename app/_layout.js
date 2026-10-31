@@ -18,12 +18,17 @@ import {
 
 import { scheduleAppointmentNotification, cancelAppointmentNotification } from "../src/utils/appointmentNotifications";
 import { ensureNotificationPermissionsAsync } from "../src/utils/notifications";
+import { trackScreen, trackTutorialEvent } from "../src/services/analytics";
 
 const GUIDE_UNLOCKS_STORAGE_KEY = "rewardedGuideUnlocks";
 const GUIDE_UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
 
 export default function Layout() {
     const pathname = usePathname();
+
+    useEffect(() => {
+        trackScreen(pathname);
+    }, [pathname]);
 
     // Gestión de anuncios
     const [adsLoaded, setAdsLoaded] = useState(false);
@@ -122,12 +127,16 @@ export default function Layout() {
             };
         }
 
+        trackTutorialEvent("tutorial_reward_requested", guideId);
         const result = await adsHandlerRef.current?.tryShowRewardedAd()
             || { status: "not-ready" };
         if (result.status === "earned") {
             const expiresAt = await grantGuideUnlock(guideId);
+            trackTutorialEvent("tutorial_reward_result", guideId, { result: "earned" });
+            trackTutorialEvent("tutorial_unlocked", guideId);
             return { ...result, expiresAt };
         }
+        trackTutorialEvent("tutorial_reward_result", guideId, { result: result.status });
         return result;
     }
 
