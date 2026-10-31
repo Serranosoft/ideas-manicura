@@ -231,7 +231,10 @@ export default function GuideDesigns() {
                                 >
                                     <Image source={item.cover} style={styles.image} contentFit="cover" transition={500} />
                                     <View style={styles.overlay} />
-                                    <View style={styles.unlockPill}>
+                                    <View style={[
+                                        styles.unlockPill,
+                                        isUnlocked && styles.unlockPillUnlocked,
+                                    ]}>
                                         {isUnlocking || !guideUnlocksLoaded ? (
                                             <ActivityIndicator size="small" color={colors.white} />
                                         ) : (
@@ -350,6 +353,9 @@ const styles = StyleSheet.create({
         paddingVertical: 6,
         borderRadius: 14,
         backgroundColor: "rgba(44, 34, 30, 0.68)",
+    },
+    unlockPillUnlocked: {
+        backgroundColor: colors.accentDark,
     },
     unlockPillText: {
         color: colors.white,
