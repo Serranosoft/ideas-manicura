@@ -1,7 +1,24 @@
 import { translations } from "./localizations.js";
 
+const TRENDING_CATEGORY_ORDER = [
+    "Halloween",
+    "Navidad",
+    "Cat eye",
+    "Efecto espejo",
+    "Efecto metal",
+    "Efecto aura",
+    "Francesas",
+    "Animal print",
+    "3d",
+    "Sencillas",
+];
+
+const trendingCategoryPriority = new Map(
+    TRENDING_CATEGORY_ORDER.map((name, index) => [name, index])
+);
+
 export function fetchDesigns(acronym) {
-    return [
+    const categories = [
         {
             title: translations[acronym]["_mirrorTitle"],
             name: "Efecto espejo",
@@ -108,5 +125,11 @@ export function fetchDesigns(acronym) {
             name: "Tono mate",
             image: "https://mollydigital.manu-scholz.com/wp-content/uploads/2025/07/cru9jhqxselnrbnlaqkv.jpg"
         }
-    ]
+    ];
+
+    return categories.sort((first, second) => {
+        const firstPriority = trendingCategoryPriority.get(first.name) ?? Number.MAX_SAFE_INTEGER;
+        const secondPriority = trendingCategoryPriority.get(second.name) ?? Number.MAX_SAFE_INTEGER;
+        return firstPriority - secondPriority;
+    });
 }
