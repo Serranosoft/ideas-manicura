@@ -123,9 +123,6 @@ export default function GuideDesigns() {
     const { language } = useLanguage();
     const copy = getGuideCopy(language._locale);
     const category = getGuideCategory(categoryId);
-    const categoryTitle = categoryId === "halloween"
-        ? language.t("_halloweenTitle")
-        : getGuideLabel(category?.title, language._locale);
     const activeFilter = Array.isArray(filterParam) ? filterParam[0] : filterParam || "all";
     const filteredDesigns = (category?.designs || []).filter((design) => (
         guideMatchesFilter(design, activeFilter)
@@ -197,7 +194,7 @@ export default function GuideDesigns() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header back title={categoryTitle || copy.guidesTitle} /> }} />
+            <Stack.Screen options={{ header: () => <Header back /> }} />
 
             <View style={styles.headerArea}>
                 <Text style={ui.h2}>{copy.designsTitle}</Text>

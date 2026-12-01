@@ -296,7 +296,7 @@ export default function AppointmentsScreen() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header title={language.t("_appointmentsTitle")} /> }} />
+            <Stack.Screen options={{ header: () => <Header /> }} />
 
             <ScrollView style={styles.scrollContainer} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 

@@ -40,7 +40,6 @@ export default function GuideSteps() {
         () => [{ id: "materials", type: "materials" }, ...steps.map((step) => ({ ...step, type: "step" }))],
         [steps],
     );
-    const title = getGuideLabel(design?.title, language._locale) || copy.guidesTitle;
     const [currentPage, setCurrentPage] = useState(0);
     const listRef = useRef(null);
     const lastOpenedGuideRef = useRef(null);
@@ -82,7 +81,7 @@ export default function GuideSteps() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header back title={title} /> }} />
+            <Stack.Screen options={{ header: () => <Header back /> }} />
 
             <View style={styles.progressRow}>
                 <View style={styles.progressTrack}>
@@ -260,7 +259,6 @@ const styles = StyleSheet.create({
         color: colors.accentDark,
         fontSize: 12,
         letterSpacing: 0.5,
-        textTransform: "uppercase",
     },
     instructionCard: {
         marginTop: 12,
@@ -277,7 +275,6 @@ const styles = StyleSheet.create({
         fontFamily: "ancizar-bold",
         fontSize: 10,
         letterSpacing: 1.1,
-        textTransform: "uppercase",
     },
     instructionText: {
         marginTop: 5,
@@ -311,7 +308,6 @@ const styles = StyleSheet.create({
         fontFamily: "ancizar-bold",
         fontSize: 10,
         letterSpacing: 0.6,
-        textTransform: "uppercase",
     },
     toolText: {
         marginTop: 1,

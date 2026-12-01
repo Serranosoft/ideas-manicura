@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { colors } from "../utils/styles";
 import { router } from "expo-router";
 import Svg, { Path, Circle } from "react-native-svg";
@@ -33,7 +33,7 @@ function HeartMenuIcon({ color = colors.accentDark, size = 18 }) {
     );
 }
 
-export default function Header({ title, back, settings = true, favorites = true }) {
+export default function Header({ back, settings = true, favorites = true }) {
     const { language } = useLanguage();
 
     return (
@@ -48,12 +48,6 @@ export default function Header({ title, back, settings = true, favorites = true 
                     ) : (
                         <View style={styles.placeholderBox} />
                     )}
-                </View>
-
-                <View style={styles.logoCenter}>
-                    <Text style={styles.logoText} numberOfLines={1}>
-                        {title || language.t("_homeTitle")}
-                    </Text>
                 </View>
 
                 <View style={styles.rightContainer}>
@@ -111,16 +105,6 @@ const styles = StyleSheet.create({
         justifyContent: "flex-end",
         gap: 10,
         alignItems: "center",
-    },
-    logoCenter: {
-        flex: 1,
-        alignItems: "center",
-    },
-    logoText: {
-        fontFamily: "ancizar-bold",
-        fontSize: 18,
-        color: colors.textDark,
-        textAlign: "center",
     },
     backBtn: {
         padding: 4,

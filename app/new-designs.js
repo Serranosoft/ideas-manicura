@@ -90,7 +90,7 @@ export default function NewDesigns() {
         <View style={styles.container}>
             <Stack.Screen
                 options={{
-                    header: () => <Header back={true} title={language.t("_newTitle")} />,
+                    header: () => <Header back={true} />,
                 }}
             />
 

@@ -29,7 +29,6 @@ export default function Settings() {
                         <Header
                             back={true}
                             settings={false}
-                            title={language.t("_settingsLabel")}
                         />
                     ),
                 }}
@@ -52,7 +51,7 @@ export default function Settings() {
                     <View style={styles.cardHeader}>
                         <Text style={styles.cardTitle}>{language.t("_settingsLang")}</Text>
                         <View style={styles.selectedCodePill}>
-                            <Text style={styles.selectedCodeText}>{selected.toUpperCase()}</Text>
+                            <Text style={styles.selectedCodeText}>{selected}</Text>
                         </View>
                     </View>
 
@@ -85,7 +84,7 @@ export default function Settings() {
                                                     isSelected && styles.languageCodeTextSelected,
                                                 ]}
                                             >
-                                                {item.code.toUpperCase()}
+                                                {item.code}
                                             </Text>
                                         </View>
 

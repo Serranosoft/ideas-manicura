@@ -134,7 +134,7 @@ export default function ImageWrapper() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header back={true} title={language.t("_designDetail")} /> }} />
+            <Stack.Screen options={{ header: () => <Header back={true} /> }} />
 
             {adsLoaded && (
                 <View style={styles.bannerWrapper}>

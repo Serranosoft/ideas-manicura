@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
-import Svg, { Ellipse, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../utils/styles';
 import { useLanguage } from '../utils/LanguageContext';
@@ -39,13 +39,15 @@ function GuideIcon({ active }) {
     );
 }
 
-function HalloweenAttentionBadge() {
+function ChristmasAttentionBadge() {
     return (
-        <View style={styles.halloweenAttentionBadge} pointerEvents="none">
+        <View style={styles.christmasAttentionBadge} pointerEvents="none">
             <Svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                <Path d="M7 3.3V1.8c0-.5.4-.9.9-.9h.8" stroke="#FFF0D5" strokeWidth="1.2" strokeLinecap="round" />
-                <Ellipse cx="7" cy="8.1" rx="5.5" ry="4.7" fill="#F58A2A" stroke="#FFF0D5" strokeWidth=".8" />
-                <Path d="m4.6 7.2.9-.8.8.8m1.4 0 .8-.8.9.8M4.8 9.4c1.4 1.1 3 1.1 4.4 0" stroke="#2C1B31" strokeWidth=".9" strokeLinecap="round" strokeLinejoin="round" />
+                <Path d="m7 1 .6 1.2 1.4.2-1 1 .2 1.4L7 4.2l-1.2.6.2-1.4-1-1 1.4-.2L7 1Z" fill="#F2CF72" />
+                <Path d="M7 3.5 5.2 6h1L4.3 8.5h1L3.5 11h7L8.7 8.5h1L7.8 6h1L7 3.5Z" fill="#3C8A62" stroke="#FFF5D9" strokeWidth=".55" strokeLinejoin="round" />
+                <Rect x="6.25" y="10.6" width="1.5" height="2" rx=".3" fill="#A5663F" />
+                <Circle cx="5.8" cy="7.2" r=".55" fill="#D84B4B" />
+                <Circle cx="8.1" cy="8.7" r=".55" fill="#F2CF72" />
             </Svg>
         </View>
     );
@@ -87,7 +89,7 @@ export default function BottomNav({ activeTab }) {
             label: guidesLabel,
             icon: GuideIcon,
             pathname: '/guides',
-            halloweenAttention: true,
+            christmasAttention: true,
         },
         {
             key: 'appointments',
@@ -116,11 +118,11 @@ export default function BottomNav({ activeTab }) {
                         >
                             <View style={[
                                 styles.iconWrapper,
-                                tab.halloweenAttention && styles.attentionIconWrapper,
+                                tab.christmasAttention && styles.attentionIconWrapper,
                                 isActive && styles.activeIconWrapper,
                             ]}>
                                 <IconComponent active={isActive} />
-                                {tab.halloweenAttention && <HalloweenAttentionBadge />}
+                                {tab.christmasAttention && <ChristmasAttentionBadge />}
                             </View>
                             <Text style={[styles.label, isActive ? styles.activeLabel : styles.inactiveLabel]}>
                                 {tab.label}
@@ -166,9 +168,9 @@ const styles = StyleSheet.create({
     },
     attentionIconWrapper: {
         borderRadius: 12,
-        backgroundColor: '#FFF0E2',
+        backgroundColor: '#ECF4EF',
     },
-    halloweenAttentionBadge: {
+    christmasAttentionBadge: {
         position: 'absolute',
         top: -7,
         right: -7,
@@ -179,9 +181,9 @@ const styles = StyleSheet.create({
         borderRadius: 9,
         borderWidth: 1.5,
         borderColor: colors.white,
-        backgroundColor: '#2C1B31',
+        backgroundColor: '#174C3A',
         elevation: 4,
-        shadowColor: '#2C1B31',
+        shadowColor: '#174C3A',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.25,
         shadowRadius: 3,

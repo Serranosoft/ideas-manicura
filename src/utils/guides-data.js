@@ -448,7 +448,7 @@ const guideCopy = {
     es: {
         navGuides: "Guías",
         guidesTitle: "Guías paso a paso",
-        guidesBadge: "APRENDE Y CREA",
+        guidesBadge: "Aprende y crea",
         chooseCategory: "Elige una categoría",
         noFilteredGuides: "Todavía no hay tutoriales en este filtro.",
         designsTitle: "Diseños",
@@ -485,7 +485,7 @@ const guideCopy = {
     en: {
         navGuides: "Guides",
         guidesTitle: "Step-by-step guides",
-        guidesBadge: "LEARN AND CREATE",
+        guidesBadge: "Learn and create",
         chooseCategory: "Choose a category",
         noFilteredGuides: "There are no tutorials in this filter yet.",
         designsTitle: "Designs",

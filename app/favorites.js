@@ -49,7 +49,7 @@ export default function Favorites() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header title={language.t("_favoritesTitle")} /> }} />
+            <Stack.Screen options={{ header: () => <Header /> }} />
 
             <View style={styles.headerArea}>
                 <Text style={ui.h2}>{language.t("_favoritesTitle")}</Text>

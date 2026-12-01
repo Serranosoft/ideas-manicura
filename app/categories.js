@@ -8,6 +8,7 @@ import { applyCategoryUpdates, CATEGORY_UPDATE_SINCE } from "../src/utils/catego
 import { useLanguage } from "../src/utils/LanguageContext";
 import Header from "../src/layout/header";
 import BottomNav from "../src/layout/BottomNav";
+import { toSentenceCase } from "../src/utils/text-format";
 
 export default function Categories() {
     const [categories, setCategories] = useState([]);
@@ -43,7 +44,7 @@ export default function Categories() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header title={language.t("_navCategories")} /> }} />
+            <Stack.Screen options={{ header: () => <Header /> }} />
             
             <View style={styles.headerTitleArea}>
                 <Text style={ui.h2}>{language.t("_allCategoriesTitle")}</Text>
@@ -69,7 +70,9 @@ export default function Categories() {
                                     <View style={styles.overlayGradient} />
                                     {item.isNew && (
                                         <View style={styles.newBadge}>
-                                            <Text style={styles.newBadgeText}>{language.t("_newBadge")}</Text>
+                                            <Text style={styles.newBadgeText}>
+                                                {toSentenceCase(language.t("_newBadge"), language._locale)}
+                                            </Text>
                                         </View>
                                     )}
                                     <View style={styles.cardFooter}>

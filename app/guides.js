@@ -8,6 +8,7 @@ import BottomNav from "../src/layout/BottomNav";
 import { useLanguage } from "../src/utils/LanguageContext";
 import { colors, ui } from "../src/utils/styles";
 import { getGuideCopy, getGuideLabel, guideCategories } from "../src/utils/guides-data";
+import { toSentenceCase } from "../src/utils/text-format";
 
 function ArrowIcon() {
     return (
@@ -36,7 +37,7 @@ export default function Guides() {
 
     return (
         <View style={styles.container}>
-            <Stack.Screen options={{ header: () => <Header title={copy.guidesTitle} /> }} />
+            <Stack.Screen options={{ header: () => <Header /> }} />
 
             <View style={styles.headerArea}>
                 <Text style={ui.h2}>{copy.chooseCategory}</Text>
@@ -70,7 +71,9 @@ export default function Guides() {
                                 {item.id === "navidad" && (
                                     <View style={styles.christmasNewBadge}>
                                         <ChristmasNewIcon />
-                                        <Text style={styles.christmasNewBadgeText}>{language.t("_newBadge")}</Text>
+                                        <Text style={styles.christmasNewBadgeText}>
+                                            {toSentenceCase(language.t("_newBadge"), language._locale)}
+                                        </Text>
                                     </View>
                                 )}
                                 <View style={styles.cardContent}>
@@ -187,7 +190,6 @@ const styles = StyleSheet.create({
         fontFamily: "ancizar-bold",
         fontSize: 10,
         letterSpacing: 1,
-        textTransform: "uppercase",
     },
     cardContent: {
         position: "absolute",

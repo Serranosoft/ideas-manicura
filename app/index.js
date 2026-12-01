@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, useMemo } from "react";
 import {
     StyleSheet,
     Text,
@@ -51,6 +51,58 @@ const ARTIST_NAMES = [
     "NailLab",
     "Clara Atelier",
 ];
+
+function shuffleItems(items) {
+    const shuffled = [...items];
+    for (let index = shuffled.length - 1; index > 0; index--) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+    }
+    return shuffled;
+}
+
+function pickFromDifferentCategories(items, count) {
+    const groups = new Map();
+    for (const item of shuffleItems(items)) {
+        const category = item.categoria || "sin-categoria";
+        const group = groups.get(category) || [];
+        group.push(item);
+        groups.set(category, group);
+    }
+
+    const categoryOrder = shuffleItems([...groups.keys()]);
+    const selected = categoryOrder.slice(0, count).map((category) => groups.get(category)[0]);
+    if (selected.length >= count) return selected;
+
+    const selectedUrls = new Set(selected.map((item) => item.url));
+    const remaining = shuffleItems(items.filter((item) => !selectedUrls.has(item.url)));
+    return [...selected, ...remaining.slice(0, count - selected.length)];
+}
+
+function mixNewDesigns(items, limit = 6) {
+    const uniqueItems = [...new Map(
+        items.filter((item) => item?.url).map((item) => [item.url, item])
+    ).values()];
+    const christmasItems = uniqueItems.filter((item) => item.categoria === "navidad");
+    const otherItems = uniqueItems.filter((item) => item.categoria !== "navidad");
+
+    const christmasSelection = shuffleItems(christmasItems).slice(0, Math.min(3, limit));
+    const otherSelection = pickFromDifferentCategories(
+        otherItems,
+        Math.max(0, limit - christmasSelection.length)
+    );
+
+    const mixed = [];
+    const rows = Math.max(christmasSelection.length, otherSelection.length);
+    for (let index = 0; index < rows; index++) {
+        if (christmasSelection[index]) mixed.push(christmasSelection[index]);
+        if (otherSelection[index]) mixed.push(otherSelection[index]);
+    }
+
+    const selectedUrls = new Set(mixed.map((item) => item.url));
+    const remaining = shuffleItems(uniqueItems.filter((item) => !selectedUrls.has(item.url)));
+    return [...mixed, ...remaining].slice(0, limit);
+}
 
 export default function Home() {
     const { language } = useLanguage();
@@ -111,7 +163,14 @@ export default function Home() {
         };
     });
 
-    const newDesignsPreview = popularDesigns.slice(0, 6);
+    const newDesignsPreview = useMemo(
+        () => mixNewDesigns(rawMedia).map((item, index) => ({
+            id: item.id || `new-${index}`,
+            url: item.url,
+            category: item.categoria,
+        })),
+        [rawMedia]
+    );
 
     async function toggleFavorite(imageUrl) {
         let newFavorites;

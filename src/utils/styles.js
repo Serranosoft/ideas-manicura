@@ -57,7 +57,6 @@ export const ui = {
         color: colors.accentDark,
         fontSize: getFontSize(11),
         letterSpacing: 1.2,
-        textTransform: "uppercase",
     },
     button: {
         paddingVertical: 12,

@@ -145,7 +145,6 @@ const styles = StyleSheet.create({
         fontFamily: "ancizar-bold",
         fontSize: 11,
         letterSpacing: 1.2,
-        textTransform: "uppercase",
     },
     title: {
         marginTop: 5,
