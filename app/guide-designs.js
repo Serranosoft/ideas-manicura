@@ -65,7 +65,6 @@ function GuideUnlockModal({ copy, guide, language, message, onCancel, onConfirm,
                             />
                             <View style={styles.modalHeroOverlay} />
                             <View style={styles.modalGuideNameWrap}>
-                                <Text style={styles.modalGuideEyebrow}>{copy.guidesTitle}</Text>
                                 <Text style={styles.modalGuideName}>{guideTitle}</Text>
                             </View>
                         </View>
@@ -83,12 +82,6 @@ function GuideUnlockModal({ copy, guide, language, message, onCancel, onConfirm,
                         <Text style={styles.modalMessage}>
                             {message || copy.unlockMessage.replace("%{guide}", guideTitle)}
                         </Text>
-
-                        {isUnlockConfirmation && (
-                            <View style={styles.accessPill}>
-                                <Text style={styles.accessPillText}>{copy.rewardAccess}</Text>
-                            </View>
-                        )}
 
                         <View style={styles.modalActions}>
                             {isUnlockConfirmation && (
@@ -436,17 +429,9 @@ const styles = StyleSheet.create({
     },
     modalGuideNameWrap: {
         position: "absolute",
+        top: 18,
         left: 22,
         right: 22,
-        bottom: 18,
-    },
-    modalGuideEyebrow: {
-        marginBottom: 3,
-        color: "rgba(255,255,255,0.82)",
-        fontFamily: "ancizar-bold",
-        fontSize: 10,
-        letterSpacing: 1.1,
-        textTransform: "uppercase",
     },
     modalGuideName: {
         color: colors.white,
@@ -492,19 +477,6 @@ const styles = StyleSheet.create({
         fontSize: 15,
         lineHeight: 21,
         textAlign: "center",
-    },
-    accessPill: {
-        marginTop: 17,
-        paddingHorizontal: 14,
-        paddingVertical: 7,
-        borderRadius: 16,
-        backgroundColor: colors.badgeBg,
-    },
-    accessPillText: {
-        color: colors.accentDark,
-        fontFamily: "ancizar-bold",
-        fontSize: 12,
-        letterSpacing: 0.35,
     },
     modalActions: {
         width: "100%",

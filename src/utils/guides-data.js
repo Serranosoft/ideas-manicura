@@ -51,7 +51,7 @@ export const guideCategories = [
             },
             {
                 id: "bastones-caramelo",
-                title: localized("Bastones de caramelo", "Candy canes"),
+                title: localized("Bastón de caramelo", "Candy cane"),
                 cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-baston-caramelo-4.webp`,
                 filters: ["navidad"],
                 materials: [
