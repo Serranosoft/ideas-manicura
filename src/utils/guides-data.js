@@ -1,5 +1,6 @@
 const WORDPRESS_UPLOADS = "https://mollydigital.manu-scholz.com/wp-content/uploads/2026/09";
 const WORDPRESS_UPLOADS_OCTOBER = "https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10";
+const WORDPRESS_UPLOADS_DECEMBER = "https://mollydigital.manu-scholz.com/wp-content/uploads/2026/12";
 
 const localized = (es, en) => ({ es, en });
 
@@ -9,19 +10,202 @@ const material = (id, es, en, productId) => ({
     ...(productId ? { productId } : {}),
 });
 
-const buildSteps = (prefix, definitions, uploadsBase = WORDPRESS_UPLOADS) => definitions.map(([
+const buildSteps = (prefix, definitions, uploadsBase = WORDPRESS_UPLOADS, extension = "jpg") => definitions.map(([
     imageNumber,
     instructionEs,
     instructionEn,
     toolEs,
     toolEn,
 ]) => ({
-    image: `${uploadsBase}/${prefix}-${imageNumber}.jpg`,
+    image: `${uploadsBase}/${prefix}-${imageNumber}.${extension}`,
     instruction: localized(instructionEs, instructionEn),
     tool: localized(toolEs, toolEn),
 }));
 
 export const guideCategories = [
+    {
+        id: "navidad",
+        title: localized("Navidad", "Christmas"),
+        cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-arbol-navidad-6.webp`,
+        designs: [
+            {
+                id: "arbol-navidad",
+                title: localized("Árbol de Navidad", "Christmas tree"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-arbol-navidad-6.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel blanco, verde con glitter y colores para los adornos", "White gel, green glitter gel and colours for the ornaments", "painting_gel_biutee_12_colores"),
+                    material("strass", "Estrella dorada y adornos pequeños", "Gold star and small ornaments", "strass_beadsland_dorado"),
+                    material("brushes", "Pincel plano, pincel fino y dotting tool", "Flat brush, fine brush and dotting tool", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-arbol-navidad", [
+                    [1, "Aplica dos capas finas de gel blanco y cura cada una.", "Apply two thin coats of white gel, curing each one.", "Gel blanco y lámpara", "White gel and lamp"],
+                    [2, "Traza una línea horizontal fina de glitter verde en el centro de la uña.", "Paint a thin horizontal line of green glitter across the centre of the nail.", "Pincel fino y gel verde con glitter", "Fine brush and green glitter gel"],
+                    [3, "Engrosa la franja verde para crear la base del árbol.", "Thicken the green band to create the base of the tree.", "Pincel plano y gel verde con glitter", "Flat brush and green glitter gel"],
+                    [4, "Lleva el gel hacia arriba en capas cada vez más estrechas hasta formar un triángulo.", "Build the gel upwards in gradually narrower layers to form a triangle.", "Pincel fino", "Fine brush"],
+                    [5, "Distribuye adornos de colores por el árbol y cura el diseño.", "Space coloured ornaments across the tree and cure the design.", "Dotting tool y geles de colores", "Dotting tool and coloured gels"],
+                    [6, "Coloca la estrella, añade los últimos destellos y sella sin perder el relieve.", "Add the star and final sparkles, then seal without flattening the texture.", "Estrella, top coat y lámpara", "Star, top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "bastones-caramelo",
+                title: localized("Bastones de caramelo", "Candy canes"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-baston-caramelo-4.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel blanco y rojo", "White and red gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Dotting tool y pincel fino", "Dotting tool and fine brush", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-baston-caramelo", [
+                    [1, "Cubre la uña con gel blanco y cura hasta conseguir una base uniforme.", "Cover the nail with white gel and cure to create an even base.", "Gel blanco y lámpara", "White gel and lamp"],
+                    [2, "Marca pequeños pares de puntos rojos siguiendo curvas repartidas por la uña.", "Add small pairs of red dots along curves spaced across the nail.", "Dotting tool y gel rojo", "Dotting tool and red gel"],
+                    [3, "Añade trazos blancos sobre cada grupo para definir las rayas de los bastones.", "Add white strokes over each group to define the candy-cane stripes.", "Pincel fino y gel blanco", "Fine brush and white gel"],
+                    [4, "Completa el estampado, cura y sella toda la uña con top coat.", "Complete the pattern, cure and seal the whole nail with top coat.", "Top coat y lámpara", "Top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "copo-nieve",
+                title: localized("Copo de nieve", "Snowflake"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-copo-nieve-5.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel azul y blanco", "Blue and white gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel liner extrafino", "Extra-fine liner brush", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-copo-nieve", [
+                    [1, "Aplica una base azul intensa y cura por completo.", "Apply a deep blue base and cure fully.", "Gel azul y lámpara", "Blue gel and lamp"],
+                    [2, "Desde un mismo punto lateral, dibuja tres ramas principales en blanco.", "From one point at the side, paint three main branches in white.", "Pincel liner y gel blanco", "Liner brush and white gel"],
+                    [3, "Añade pequeñas bifurcaciones a ambos lados de cada rama.", "Add small forks to both sides of each branch.", "Pincel liner extrafino", "Extra-fine liner brush"],
+                    [4, "Extiende las ramificaciones manteniendo el dibujo fino y equilibrado.", "Extend the branches while keeping the design fine and balanced.", "Pincel liner extrafino", "Extra-fine liner brush"],
+                    [5, "Completa el centro y las últimas puntas del copo.", "Complete the centre and the final snowflake tips.", "Pincel fino y gel blanco", "Fine brush and white gel"],
+                    [6, "Cura el diseño, aplica top coat y sella también el borde libre.", "Cure the design, apply top coat and seal the free edge too.", "Top coat y lámpara", "Top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "traje-papa-noel",
+                title: localized("Traje de Papá Noel", "Santa suit"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-cuerpo-papa-noel-4.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel rojo, blanco, negro y plateado", "Red, white, black and silver gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel plano y pincel fino", "Flat brush and fine brush", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-cuerpo-papa-noel", [
+                    [1, "Aplica una base roja uniforme y cura.", "Apply an even red base and cure.", "Gel rojo y lámpara", "Red gel and lamp"],
+                    [2, "Pinta una franja blanca ancha en vertical y remata el borde libre en blanco.", "Paint a wide vertical white panel and finish the free edge in white.", "Pincel plano y gel blanco", "Flat brush and white gel"],
+                    [3, "Cruza el centro con una franja negra recta para formar el cinturón.", "Paint a straight black band across the centre to form the belt.", "Pincel plano y gel negro", "Flat brush and black gel"],
+                    [4, "Dibuja la hebilla plateada, cura todos los detalles y sella.", "Paint the silver buckle, cure all the details and seal.", "Pincel fino, gel plateado y top coat", "Fine brush, silver gel and top coat"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "galleta-jengibre",
+                title: localized("Galleta de jengibre", "Gingerbread cookie"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-galleta-jengibre-8.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel nude, marrón, blanco y rojo", "Nude, brown, white and red gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel fino y dotting tool", "Fine brush and dotting tool", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-galleta-jengibre", [
+                    [1, "Aplica una base nude y cura.", "Apply a nude base and cure.", "Gel nude y lámpara", "Nude gel and lamp"],
+                    [2, "Dibuja un círculo marrón para formar la cabeza.", "Paint a brown circle to form the head.", "Pincel fino y gel marrón", "Fine brush and brown gel"],
+                    [3, "Alarga la forma hacia abajo para crear el cuerpo.", "Extend the shape downwards to create the body.", "Pincel fino y gel marrón", "Fine brush and brown gel"],
+                    [4, "Añade los dos brazos a ambos lados del cuerpo.", "Add both arms to the sides of the body.", "Pincel de detalle", "Detail brush"],
+                    [5, "Completa las piernas y corrige el contorno de la figura.", "Complete the legs and refine the figure's outline.", "Pincel de detalle", "Detail brush"],
+                    [6, "Pinta en blanco los ojos, la sonrisa y los bordes ondulados.", "Paint the eyes, smile and wavy icing details in white.", "Dotting tool y gel blanco", "Dotting tool and white gel"],
+                    [7, "Coloca dos botones rojos en el centro y cura.", "Add two red buttons in the centre and cure.", "Dotting tool y gel rojo", "Dotting tool and red gel"],
+                    [8, "Sella la galleta y el borde libre con una capa uniforme de top coat.", "Seal the cookie and free edge with an even layer of top coat.", "Top coat y lámpara", "Top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "gorro-papa-noel",
+                title: localized("Gorro de Papá Noel", "Santa hat"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-gorro-papa-noel-4.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel nude, rojo, blanco y glitter", "Nude, red, white and glitter gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel fino y dotting tool", "Fine brush and dotting tool", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-gorro-papa-noel", [
+                    [1, "Sobre la base nude, dibuja un triángulo rojo ligeramente curvado.", "Over the nude base, paint a slightly curved red triangle.", "Pincel fino y gel rojo", "Fine brush and red gel"],
+                    [2, "Añade un pompón blanco redondo en la punta del gorro.", "Add a round white pom-pom to the tip of the hat.", "Dotting tool y gel blanco", "Dotting tool and white gel"],
+                    [3, "Forma el borde blanco con puntos unidos en una franja ondulada.", "Create the white trim with joined dots in a scalloped band.", "Dotting tool", "Dotting tool"],
+                    [4, "Agrega glitter al pompón y al borde, cura y sella.", "Add glitter to the pom-pom and trim, cure and seal.", "Glitter, top coat y lámpara", "Glitter, top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "mickey-navideno",
+                title: localized("Mickey navideño", "Christmas Mickey"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-mickey-navideno-7.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel rojo con glitter y gel blanco", "Red glitter gel and white gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel liner, pincel fino y dotting tool", "Liner brush, fine brush and dotting tool", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-mickey-navideno", [
+                    [1, "Aplica una base roja uniforme y cura.", "Apply an even red base and cure.", "Gel rojo y lámpara", "Red gel and lamp"],
+                    [2, "Cubre la base con una capa de glitter rojo y vuelve a curar.", "Cover the base with red glitter gel and cure again.", "Gel rojo con glitter y lámpara", "Red glitter gel and lamp"],
+                    [3, "Marca con líneas blancas finas la posición de los adornos.", "Use fine white lines to mark the ornament positions.", "Pincel liner y gel blanco", "Liner brush and white gel"],
+                    [4, "Empieza la silueta blanca con un óvalo en la parte inferior.", "Start the white silhouette with an oval near the lower edge.", "Pincel fino y gel blanco", "Fine brush and white gel"],
+                    [5, "Completa la cabeza y añade dos orejas redondas.", "Complete the head and add two round ears.", "Pincel fino y dotting tool", "Fine brush and dotting tool"],
+                    [6, "Dibuja el copo principal y los detalles ornamentales alrededor.", "Paint the main snowflake and ornamental details around it.", "Pincel liner extrafino", "Extra-fine liner brush"],
+                    [7, "Añade los copos restantes, cura el diseño y sella.", "Add the remaining snowflakes, cure the design and seal.", "Pincel liner, top coat y lámpara", "Liner brush, top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "papa-noel",
+                title: localized("Papá Noel", "Santa Claus"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-papa-noel-6.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel rojo, rosa, nude, blanco y negro", "Red, pink, nude, white and black gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel fino y dotting tool", "Fine brush and dotting tool", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-papa-noel", [
+                    [1, "Aplica una base roja o rosa intensa y cura.", "Apply a deep red or pink base and cure.", "Gel rojo y lámpara", "Red gel and lamp"],
+                    [2, "Pinta una franja central nude para crear el rostro.", "Paint a nude central band to create the face.", "Pincel plano y gel nude", "Flat brush and nude gel"],
+                    [3, "Marca la parte superior de la barba con una hilera de puntos blancos.", "Mark the top of the beard with a row of white dots.", "Dotting tool y gel blanco", "Dotting tool and white gel"],
+                    [4, "Completa la barba y el borde blanco del gorro.", "Complete the beard and the white trim of the hat.", "Pincel fino y gel blanco", "Fine brush and white gel"],
+                    [5, "Añade dos ojos negros pequeños y simétricos.", "Add two small symmetrical black eyes.", "Dotting tool y gel negro", "Dotting tool and black gel"],
+                    [6, "Pinta la nariz rosa y los reflejos; cura y sella el diseño.", "Paint the pink nose and highlights, then cure and seal the design.", "Dotting tool, top coat y lámpara", "Dotting tool, top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+            {
+                id: "reno-navideno",
+                title: localized("Reno navideño", "Christmas reindeer"),
+                cover: `${WORDPRESS_UPLOADS_DECEMBER}/navidad-reno-navideno-4.webp`,
+                filters: ["navidad"],
+                materials: [
+                    material("kit", "Base y top coat", "Base coat and top coat", "kit_semipermanente_jodsone_36_piezas"),
+                    material("colors", "Gel nude, marrón, rojo, blanco y negro", "Nude, brown, red, white and black gel", "painting_gel_biutee_12_colores"),
+                    material("brushes", "Pincel fino, pincel liner y dotting tool", "Fine brush, liner brush and dotting tool", "pinceles_nail_art_sularpek"),
+                    material("lamp", "Lámpara UV/LED", "UV/LED lamp", "lampara_uv_led_sunuv"),
+                ],
+                steps: buildSteps("navidad-reno-navideno", [
+                    [1, "Sobre la base nude, pinta una cabeza marrón redondeada en la punta.", "Over the nude base, paint a rounded brown head near the tip.", "Pincel fino y gel marrón", "Fine brush and brown gel"],
+                    [2, "Añade las orejas y una nariz roja grande en el borde libre.", "Add the ears and a large red nose at the free edge.", "Pincel fino, dotting tool y gel rojo", "Fine brush, dotting tool and red gel"],
+                    [3, "Dibuja las astas marrones y coloca dos círculos blancos para los ojos.", "Paint the brown antlers and add two white circles for the eyes.", "Pincel liner y dotting tool", "Liner brush and dotting tool"],
+                    [4, "Completa las pupilas y añade puntos rojos decorativos; cura y sella.", "Complete the pupils and add decorative red dots, then cure and seal.", "Dotting tool, top coat y lámpara", "Dotting tool, top coat and lamp"],
+                ], WORDPRESS_UPLOADS_DECEMBER, "webp"),
+            },
+        ],
+    },
     {
         id: "halloween",
         title: localized("Halloween", "Halloween"),

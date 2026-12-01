@@ -34,6 +34,7 @@ export default function Guides() {
     const [activeFilter, setActiveFilter] = useState("all");
     const filters = [
         { id: "all", label: language.t("_guideFilterAll") },
+        { id: "navidad", label: language.t("_christmasTitle") },
         { id: "halloween", label: language.t("_halloweenTitle") },
     ];
     const filteredCategories = guideCategories
@@ -84,7 +85,11 @@ export default function Guides() {
                             <Pressable
                                 style={styles.card}
                                 accessibilityRole="button"
-                                accessibilityLabel={item.id === "halloween" ? language.t("_halloweenTitle") : getGuideLabel(item.title, language._locale)}
+                                accessibilityLabel={item.id === "halloween"
+                                    ? language.t("_halloweenTitle")
+                                    : item.id === "navidad"
+                                        ? language.t("_christmasTitle")
+                                        : getGuideLabel(item.title, language._locale)}
                                 onPress={() => router.push({
                                     pathname: "/guide-designs",
                                     params: { category: item.id, filter: activeFilter },
@@ -99,7 +104,13 @@ export default function Guides() {
                                     </View>
                                 )}
                                 <View style={styles.cardContent}>
-                                    <Text style={styles.cardTitle}>{item.id === "halloween" ? language.t("_halloweenTitle") : getGuideLabel(item.title, language._locale)}</Text>
+                                    <Text style={styles.cardTitle}>
+                                        {item.id === "halloween"
+                                            ? language.t("_halloweenTitle")
+                                            : item.id === "navidad"
+                                                ? language.t("_christmasTitle")
+                                                : getGuideLabel(item.title, language._locale)}
+                                    </Text>
                                     <View style={styles.metaRow}>
                                         <Text style={styles.cardMeta}>
                                             {count} {count === 1 ? copy.design : copy.designs}
