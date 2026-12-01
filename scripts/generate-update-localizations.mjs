@@ -7,21 +7,36 @@ const currentDirectory = dirname(fileURLToPath(import.meta.url));
 const outputPath = resolve(currentDirectory, "../src/utils/update-localizations.js");
 
 const source = {
-    _updateTitle: "🎃 Welcome to the new version!",
-    _updateList1: "📖 Learn new manicure designs with step-by-step guides",
-    _updateList2: "🧰 Check the materials and detailed instructions before you start",
-    _updateList3: "🎬 Watch an ad to unlock each guide for 24 hours",
-    _updateList4: "🎃 New dark nail designs for autumn and Halloween",
+    _updateTitle: "Welcome to the new version!",
+    _updateList1: "🎄 New Christmas nail designs to inspire you",
+    _updateList2: "✨ New Christmas tutorials",
+    _updateList3: "🛠️ Interface improvements",
+    _updateList4: "🎁 Christmas inspiration for the festive season",
     _updateButton: "Let's explore!",
 };
 
 const spanish = {
-    _updateTitle: "🎃 ¡Te damos la bienvenida a la nueva versión!",
-    _updateList1: "📖 Aprende nuevos diseños con guías paso a paso",
-    _updateList2: "🧰 Consulta los materiales y las instrucciones detalladas antes de empezar",
-    _updateList3: "🎬 Desbloquea cada guía durante 24 horas viendo un anuncio",
-    _updateList4: "🎃 Nuevos diseños de uñas oscuras para el otoño y Halloween",
+    _updateTitle: "¡Te damos la bienvenida a la nueva versión!",
+    _updateList1: "🎄 Nuevos diseños navideños para inspirarte",
+    _updateList2: "✨ Nuevos tutoriales de Navidad",
+    _updateList3: "🛠️ Mejoras en la interfaz",
+    _updateList4: "🎁 Inspiración navideña para estas fiestas",
     _updateButton: "¡Vamos allá!",
+};
+
+const reviewedUpdateTranslations = {
+    bn: {
+        _updateList1: "🎄 আপনাকে অনুপ্রাণিত করার জন্য নতুন বড়দিনের নখের নকশা",
+    },
+    fil: {
+        _updateList1: "🎄 Mga bagong disenyo ng kuko para sa Pasko na magbibigay-inspirasyon sa iyo",
+    },
+    ta: {
+        _updateList1: "🎄 உங்களை ஊக்குவிக்கும் புதிய கிறிஸ்துமஸ் நக வடிவமைப்புகள்",
+    },
+    ur: {
+        _updateList1: "🎄 آپ کو متاثر کرنے کے لیے کرسمس کے نئے ناخنوں کے ڈیزائن",
+    },
 };
 
 const targetAliases = {
@@ -111,7 +126,11 @@ const entries = await mapWithConcurrency(
     1,
     translateLocale,
 );
+const reviewedEntries = entries.map(([locale, values]) => [locale, {
+    ...values,
+    ...(reviewedUpdateTranslations[locale] || {}),
+}]);
 const file = `// Generated from the latest update copy.\n` +
-    `export const updateTranslations = ${JSON.stringify(Object.fromEntries(entries), null, 4)};\n`;
+    `export const updateTranslations = ${JSON.stringify(Object.fromEntries(reviewedEntries), null, 4)};\n`;
 await writeFile(outputPath, file, "utf8");
 process.stdout.write(`Wrote update copy for ${entries.length} locales.\n`);

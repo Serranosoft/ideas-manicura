@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { Stack, router } from "expo-router";
 import { Image } from "expo-image";
-import Svg, { Ellipse, Path } from "react-native-svg";
+import Svg, { Circle, Path, Rect } from "react-native-svg";
 import Header from "../src/layout/header";
 import BottomNav from "../src/layout/BottomNav";
 import { useLanguage } from "../src/utils/LanguageContext";
 import { colors, ui } from "../src/utils/styles";
-import { getGuideCopy, getGuideLabel, guideCategories, guideMatchesFilter } from "../src/utils/guides-data";
+import { getGuideCopy, getGuideLabel, guideCategories } from "../src/utils/guides-data";
 
 function ArrowIcon() {
     return (
@@ -17,13 +17,15 @@ function ArrowIcon() {
     );
 }
 
-function HalloweenNewIcon() {
+function ChristmasNewIcon() {
     return (
         <Svg width="17" height="17" viewBox="0 0 18 18" fill="none">
-            <Path d="M9 4V2.2c0-.7.5-1.2 1.2-1.2h1" stroke="#FFD29A" strokeWidth="1.5" strokeLinecap="round" />
-            <Ellipse cx="9" cy="10.2" rx="7" ry="6" fill="#F58A2A" stroke="#FFD29A" strokeWidth="1.1" />
-            <Path d="M6.1 8.8 7.3 7.6l1.1 1.2M9.6 8.8l1.1-1.2 1.2 1.2M6.3 11.8c1.7 1.4 3.7 1.4 5.4 0" stroke="#2C1B31" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" />
-            <Path d="M5.6 5.4c-1.1 1.1-1.7 2.8-1.7 4.8s.6 3.7 1.7 4.8M12.4 5.4c1.1 1.1 1.7 2.8 1.7 4.8s-.6 3.7-1.7 4.8" stroke="#D96918" strokeWidth=".8" strokeLinecap="round" />
+            <Path d="m9 1.1.8 1.6 1.8.3-1.3 1.3.3 1.8L9 5.3 7.4 6.1l.3-1.8L6.4 3l1.8-.3L9 1.1Z" fill="#F2CF72" />
+            <Path d="M9 4.2 6.4 7.6h1.4l-2.7 3.5h1.5L4.2 14h9.6l-2.4-2.9h1.5l-2.7-3.5h1.4L9 4.2Z" fill="#2F7A56" stroke="#D8B85A" strokeWidth=".7" strokeLinejoin="round" />
+            <Rect x="8" y="13.7" width="2" height="2.3" rx=".4" fill="#9A5A36" />
+            <Circle cx="7.2" cy="9.3" r=".75" fill="#D84B4B" />
+            <Circle cx="10.4" cy="11.5" r=".75" fill="#F2CF72" />
+            <Circle cx="9.6" cy="7.2" r=".65" fill="#FFF4E2" />
         </Svg>
     );
 }
@@ -31,18 +33,6 @@ function HalloweenNewIcon() {
 export default function Guides() {
     const { language } = useLanguage();
     const copy = getGuideCopy(language._locale);
-    const [activeFilter, setActiveFilter] = useState("all");
-    const filters = [
-        { id: "all", label: language.t("_guideFilterAll") },
-        { id: "navidad", label: language.t("_christmasTitle") },
-        { id: "halloween", label: language.t("_halloweenTitle") },
-    ];
-    const filteredCategories = guideCategories
-        .map((category) => ({
-            ...category,
-            designs: category.designs.filter((design) => guideMatchesFilter(design, activeFilter)),
-        }))
-        .filter((category) => category.designs.length > 0);
 
     return (
         <View style={styles.container}>
@@ -52,28 +42,8 @@ export default function Guides() {
                 <Text style={ui.h2}>{copy.chooseCategory}</Text>
             </View>
 
-            <View style={styles.filterRow}>
-                {filters.map((filter) => {
-                    const selected = activeFilter === filter.id;
-                    return (
-                        <Pressable
-                            key={filter.id}
-                            accessibilityRole="button"
-                            accessibilityState={{ selected }}
-                            style={[styles.filterChip, selected && styles.filterChipActive]}
-                            onPress={() => setActiveFilter(filter.id)}
-                        >
-                            <Text style={[styles.filterChipText, selected && styles.filterChipTextActive]}>
-                                {filter.label}
-                            </Text>
-                        </Pressable>
-                    );
-                })}
-            </View>
-
             <FlatList
-                data={filteredCategories}
-                extraData={activeFilter}
+                data={guideCategories}
                 numColumns={2}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.listContent}
@@ -92,15 +62,15 @@ export default function Guides() {
                                         : getGuideLabel(item.title, language._locale)}
                                 onPress={() => router.push({
                                     pathname: "/guide-designs",
-                                    params: { category: item.id, filter: activeFilter },
+                                    params: { category: item.id },
                                 })}
                             >
                                 <Image source={item.cover} style={styles.image} contentFit="cover" transition={500} />
                                 <View style={styles.overlay} />
-                                {item.id === "halloween" && (
-                                    <View style={styles.halloweenNewBadge}>
-                                        <HalloweenNewIcon />
-                                        <Text style={styles.halloweenNewBadgeText}>{language.t("_newBadge")}</Text>
+                                {item.id === "navidad" && (
+                                    <View style={styles.christmasNewBadge}>
+                                        <ChristmasNewIcon />
+                                        <Text style={styles.christmasNewBadgeText}>{language.t("_newBadge")}</Text>
                                     </View>
                                 )}
                                 <View style={styles.cardContent}>
@@ -151,34 +121,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         paddingBottom: 24,
     },
-    filterRow: {
-        flexDirection: "row",
-        gap: 8,
-        paddingHorizontal: 20,
-        paddingBottom: 10,
-    },
-    filterChip: {
-        minHeight: 38,
-        alignItems: "center",
-        justifyContent: "center",
-        paddingHorizontal: 18,
-        borderRadius: 19,
-        borderWidth: 1,
-        borderColor: colors.cardBorder,
-        backgroundColor: colors.cardBg,
-    },
-    filterChipActive: {
-        borderColor: colors.accentDark,
-        backgroundColor: colors.accentDark,
-    },
-    filterChipText: {
-        color: colors.textDark,
-        fontFamily: "ancizar-bold",
-        fontSize: 14,
-    },
-    filterChipTextActive: {
-        color: colors.white,
-    },
     emptyState: {
         marginHorizontal: 8,
         marginTop: 10,
@@ -220,7 +162,7 @@ const styles = StyleSheet.create({
         ...StyleSheet.absoluteFillObject,
         backgroundColor: "rgba(44, 34, 30, 0.28)",
     },
-    halloweenNewBadge: {
+    christmasNewBadge: {
         position: "absolute",
         top: 12,
         left: 12,
@@ -232,16 +174,16 @@ const styles = StyleSheet.create({
         paddingRight: 11,
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: "rgba(255, 210, 154, 0.7)",
-        backgroundColor: "rgba(44, 27, 49, 0.94)",
+        borderColor: "rgba(242, 207, 114, 0.85)",
+        backgroundColor: "rgba(23, 76, 58, 0.95)",
         elevation: 4,
-        shadowColor: "#1B1020",
+        shadowColor: "#102F25",
         shadowOffset: { width: 0, height: 3 },
         shadowOpacity: 0.3,
         shadowRadius: 5,
     },
-    halloweenNewBadgeText: {
-        color: "#FFF4E8",
+    christmasNewBadgeText: {
+        color: "#FFF8E8",
         fontFamily: "ancizar-bold",
         fontSize: 10,
         letterSpacing: 1,
