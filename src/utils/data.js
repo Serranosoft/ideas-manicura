@@ -1,8 +1,8 @@
 import { translations } from "./localizations.js";
 
 const TRENDING_CATEGORY_ORDER = [
-    "Halloween",
     "Navidad",
+    "Oscuras",
     "Cat eye",
     "Efecto espejo",
     "Efecto metal",
